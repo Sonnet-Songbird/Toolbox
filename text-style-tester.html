@@ -1,0 +1,1417 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>문자 스타일 테스트</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Noto+Sans+KR:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Poppins:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Source+Serif+Pro:ital,wght@0,400;0,600;1,400&family=Roboto:ital,wght@0,300;0,400;0,500;1,300;1,400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-50: #f0f9ff;
+            --primary-100: #e0f2fe;
+            --primary-500: #0ea5e9;
+            --primary-600: #0284c7;
+            --primary-700: #0369a1;
+
+            --gray-50: #f8fafc;
+            --gray-100: #f1f5f9;
+            --gray-200: #e2e8f0;
+            --gray-300: #cbd5e1;
+            --gray-400: #94a3b8;
+            --gray-500: #64748b;
+            --gray-600: #475569;
+            --gray-700: #334155;
+            --gray-800: #1e293b;
+            --gray-900: #0f172a;
+
+            --success-500: #10b981;
+            --warning-500: #f59e0b;
+            --danger-500: #ef4444;
+
+            --glass-bg: rgba(255, 255, 255, 0.85);
+            --glass-border: rgba(255, 255, 255, 0.4);
+            --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+            --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+            --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', 'Noto Sans KR', sans-serif;
+            background: linear-gradient(135deg, var(--primary-50) 0%, #e0f2fe 50%, #bae6fd 100%);
+            min-height: 100vh;
+            padding: 16px;
+            color: var(--gray-700);
+        }
+
+        .container {
+            max-width: 1600px;
+            margin: 0 auto;
+            background: var(--glass-bg);
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: var(--shadow-lg);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 32px;
+        }
+
+        header h1 {
+            font-size: 2rem;
+            color: var(--gray-900);
+            margin-bottom: 8px;
+            font-weight: 500;
+            letter-spacing: -0.025em;
+        }
+
+        header p {
+            color: var(--gray-600);
+            font-size: 1rem;
+            font-weight: 400;
+        }
+
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 380px;
+            gap: 32px;
+            align-items: start;
+        }
+
+        .preview-section {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .preview-area {
+            background: var(--glass-bg);
+            border-radius: 12px;
+            padding: 48px;
+            box-shadow: var(--shadow-md);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+            min-height: 400px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .preview-text {
+            font-size: 48px;
+            font-weight: 400;
+            color: var(--gray-800);
+            text-align: center;
+            line-height: 1.2;
+            transition: all 0.3s ease;
+            word-wrap: break-word;
+            max-width: 100%;
+        }
+
+        .accessibility-info {
+            background: var(--glass-bg);
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: var(--shadow-sm);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+        }
+
+        .accessibility-info h2 {
+            margin-bottom: 16px;
+            color: var(--gray-800);
+            font-weight: 500;
+            font-size: 1.125rem;
+        }
+
+        .accessibility-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+        }
+
+        .accessibility-card {
+            background: rgba(255, 255, 255, 0.6);
+            border-radius: 8px;
+            padding: 16px;
+            border: 1px solid var(--gray-200);
+        }
+
+        .accessibility-card h3 {
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: var(--gray-700);
+            margin-bottom: 8px;
+        }
+
+        .contrast-ratio {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .contrast-pass { color: var(--success-500); }
+        .contrast-warning { color: var(--warning-500); }
+        .contrast-fail { color: var(--danger-500); }
+
+        .wcag-badges {
+            display: flex;
+            gap: 4px;
+            flex-wrap: wrap;
+        }
+
+        .badge {
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 500;
+        }
+
+        .badge-pass {
+            background-color: var(--success-500);
+            color: white;
+        }
+
+        .badge-fail {
+            background-color: var(--danger-500);
+            color: white;
+        }
+
+        .controls-panel {
+            background: var(--glass-bg);
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: var(--shadow-sm);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+            height: fit-content;
+            position: sticky;
+            top: 20px;
+        }
+
+        .control-tabs {
+            display: flex;
+            border-bottom: 1px solid var(--gray-200);
+            margin-bottom: 20px;
+        }
+
+        .tab-button {
+            background: none;
+            border: none;
+            padding: 12px 16px;
+            cursor: pointer;
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: var(--gray-600);
+            border-bottom: 2px solid transparent;
+            transition: all 0.2s ease;
+        }
+
+        .tab-button.active {
+            color: var(--primary-600);
+            border-bottom-color: var(--primary-600);
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .control-group {
+            margin-bottom: 20px;
+        }
+
+        .control-group:last-child {
+            margin-bottom: 0;
+        }
+
+        .control-label {
+            display: block;
+            font-weight: 500;
+            color: var(--gray-700);
+            margin-bottom: 8px;
+            font-size: 0.875rem;
+        }
+
+        .color-input-group {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        input[type="color"] {
+            width: 48px;
+            height: 40px;
+            border: 1px solid var(--gray-300);
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        input[type="color"]:hover {
+            border-color: var(--primary-500);
+            box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.1);
+        }
+
+        .color-code {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.8rem;
+            color: var(--gray-600);
+            background: rgba(255, 255, 255, 0.8);
+            padding: 8px 10px;
+            border-radius: 4px;
+            border: 1px solid var(--gray-300);
+            min-width: 80px;
+            font-weight: 400;
+        }
+
+        input[type="text"], textarea, select, input[type="range"] {
+            width: 100%;
+            padding: 8px 12px;
+            border: 1px solid var(--gray-300);
+            border-radius: 6px;
+            font-size: 0.875rem;
+            transition: all 0.2s ease;
+            background: rgba(255, 255, 255, 0.8);
+        }
+
+        input[type="text"]:focus, textarea:focus, select:focus {
+            outline: none;
+            border-color: var(--primary-500);
+            box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.1);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 80px;
+            font-family: inherit;
+        }
+
+        .range-group {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        input[type="range"] {
+            flex: 1;
+            height: 6px;
+            background: var(--gray-200);
+            border-radius: 3px;
+            appearance: none;
+        }
+
+        input[type="range"]::-webkit-slider-thumb {
+            appearance: none;
+            width: 18px;
+            height: 18px;
+            background: var(--primary-500);
+            border-radius: 50%;
+            cursor: pointer;
+        }
+
+        .range-value {
+            min-width: 50px;
+            text-align: center;
+            font-weight: 500;
+            color: var(--gray-600);
+            font-size: 0.875rem;
+            background: var(--gray-100);
+            padding: 4px 8px;
+            border-radius: 4px;
+        }
+
+        .checkbox-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 8px;
+        }
+
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        input[type="checkbox"] {
+            width: 16px;
+            height: 16px;
+            accent-color: var(--primary-500);
+        }
+
+        .checkbox-item label {
+            font-size: 0.875rem;
+            cursor: pointer;
+            color: var(--gray-600);
+        }
+
+        .preset-controls {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .preset-actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        .preset-buttons {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+        }
+
+        .btn {
+            padding: 8px 12px;
+            border: 1px solid var(--gray-300);
+            background: rgba(255, 255, 255, 0.8);
+            color: var(--gray-700);
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.8125rem;
+            font-weight: 500;
+            transition: all 0.2s ease;
+        }
+
+        .btn:hover {
+            background: var(--primary-50);
+            border-color: var(--primary-300);
+            color: var(--primary-700);
+        }
+
+        .btn-small {
+            padding: 6px 10px;
+            font-size: 0.75rem;
+        }
+
+        .btn-danger {
+            background: rgba(239, 68, 68, 0.1);
+            border-color: var(--danger-500);
+            color: var(--danger-500);
+        }
+
+        .btn-danger:hover {
+            background: var(--danger-500);
+            color: white;
+        }
+
+        .color-palette {
+            display: grid;
+            grid-template-columns: repeat(8, 1fr);
+            gap: 4px;
+            margin-top: 12px;
+        }
+
+        .palette-color {
+            width: 32px;
+            height: 32px;
+            border-radius: 4px;
+            cursor: pointer;
+            border: 1px solid var(--gray-300);
+            transition: transform 0.2s ease;
+        }
+
+        .palette-color:hover {
+            transform: scale(1.1);
+            box-shadow: var(--shadow-md);
+        }
+
+        .color-harmony {
+            display: flex;
+            gap: 4px;
+            margin-top: 8px;
+        }
+
+        .harmony-color {
+            width: 24px;
+            height: 24px;
+            border-radius: 4px;
+            border: 1px solid var(--gray-300);
+            cursor: pointer;
+            transition: transform 0.2s ease;
+        }
+
+        .harmony-color:hover {
+            transform: scale(1.2);
+        }
+
+        .gradient-preview {
+            height: 40px;
+            border-radius: 6px;
+            margin-top: 8px;
+            border: 1px solid var(--gray-300);
+        }
+
+        .simulator-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            pointer-events: none;
+            border-radius: 12px;
+        }
+
+        .simulator-protanopia {
+            background: linear-gradient(45deg, rgba(128, 128, 0, 0.1) 0%, rgba(128, 128, 128, 0.1) 100%);
+        }
+
+        .simulator-deuteranopia {
+            background: linear-gradient(45deg, rgba(128, 128, 0, 0.15) 0%, rgba(100, 100, 128, 0.1) 100%);
+        }
+
+        .simulator-tritanopia {
+            background: linear-gradient(45deg, rgba(128, 100, 100, 0.1) 0%, rgba(100, 128, 128, 0.15) 100%);
+        }
+
+        .copy-info {
+            background: var(--primary-50);
+            border: 1px solid var(--primary-200);
+            border-radius: 8px;
+            padding: 16px;
+            margin-top: 20px;
+        }
+
+        .copy-info h3 {
+            color: var(--primary-700);
+            margin-bottom: 8px;
+            font-size: 0.875rem;
+            font-weight: 500;
+        }
+
+        .copy-info code {
+            display: block;
+            background: rgba(255, 255, 255, 0.8);
+            padding: 8px;
+            border-radius: 4px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.75rem;
+            color: var(--gray-700);
+            margin: 4px 0;
+            word-break: break-all;
+            border: 1px solid var(--primary-200);
+        }
+
+        .settings-section {
+            border-top: 1px solid var(--gray-200);
+            padding-top: 16px;
+            margin-top: 16px;
+        }
+
+        @media (max-width: 1280px) {
+            .main-content {
+                grid-template-columns: 1fr;
+                gap: 24px;
+            }
+
+            .controls-panel {
+                position: static;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 16px;
+            }
+
+            .preview-area {
+                padding: 32px 16px;
+            }
+
+            .preview-text {
+                font-size: 32px;
+            }
+
+            .accessibility-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .preset-buttons {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>디자인 테스트 및 접근성 도구</h1>
+            <p>색상 대비, 폰트, 접근성을 종합적으로 테스트하고 분석해보세요</p>
+        </header>
+
+        <main class="main-content">
+            <section class="preview-section">
+                <div class="preview-area" id="previewArea">
+                    <div class="preview-text" id="previewText">The quick brown fox</div>
+                    <div class="simulator-overlay" id="simulatorOverlay"></div>
+                </div>
+
+                <aside class="accessibility-info">
+                    <h2>접근성 분석</h2>
+                    <div class="accessibility-grid">
+                        <article class="accessibility-card">
+                            <h3>색상 대비</h3>
+                            <div class="contrast-ratio" id="contrastRatio">7.2:1</div>
+                            <div class="wcag-badges" id="wcagBadges">
+                                <span class="badge badge-pass">AA</span>
+                                <span class="badge badge-pass">AAA</span>
+                            </div>
+                        </article>
+
+                        <article class="accessibility-card">
+                            <h3>가독성 점수</h3>
+                            <div class="contrast-ratio" id="readabilityScore">92</div>
+                            <div style="font-size: 0.75rem; color: var(--gray-500);">폰트 크기 및 굵기 기반</div>
+                        </article>
+
+                        <article class="accessibility-card">
+                            <h3>색맹 시뮬레이션</h3>
+                            <select id="colorblindSimulator" style="width: 100%; margin-top: 4px;">
+                                <option value="none">정상 시야</option>
+                                <option value="protanopia">적색맹</option>
+                                <option value="deuteranopia">녹색맹</option>
+                                <option value="tritanopia">청색맹</option>
+                            </select>
+                        </article>
+
+                        <article class="accessibility-card">
+                            <h3>휘도 차이</h3>
+                            <div class="contrast-ratio" id="luminanceDiff">198</div>
+                            <div style="font-size: 0.75rem; color: var(--gray-500);">권장: 125 이상</div>
+                        </article>
+                    </div>
+                </aside>
+            </section>
+
+            <aside class="controls-panel">
+                <nav class="control-tabs">
+                    <button class="tab-button active" data-tab="basic">기본</button>
+                    <button class="tab-button" data-tab="advanced">도구</button>
+                    <button class="tab-button" data-tab="settings">설정</button>
+                </nav>
+
+                <div class="tab-content active" id="basic">
+                    <div class="control-group">
+                        <label class="control-label" for="textContent">텍스트 내용</label>
+                        <textarea id="textContent" placeholder="테스트할 텍스트를 입력하세요">The quick brown fox</textarea>
+                    </div>
+
+                    <div class="control-group">
+                        <label class="control-label" for="bgColor">배경색</label>
+                        <div class="color-input-group">
+                            <input type="color" id="bgColor" value="#ffffff">
+                            <input type="text" class="color-code" id="bgColorCode" value="#FFFFFF">
+                        </div>
+                    </div>
+
+                    <div class="control-group">
+                        <label class="control-label" for="textColor">글자색</label>
+                        <div class="color-input-group">
+                            <input type="color" id="textColor" value="#1e293b">
+                            <input type="text" class="color-code" id="textColorCode" value="#1E293B">
+                        </div>
+                    </div>
+
+                    <div class="control-group">
+                        <label class="control-label" for="fontFamily">폰트</label>
+                        <select id="fontFamily">
+                            <option value="'Inter', 'Noto Sans KR', sans-serif">Inter (추천)</option>
+                            <option value="'Poppins', sans-serif">Poppins</option>
+                            <option value="'Roboto', sans-serif">Roboto</option>
+                            <option value="'Source Serif Pro', serif">Source Serif Pro</option>
+                            <option value="'JetBrains Mono', monospace">JetBrains Mono</option>
+                            <option value="system-ui, sans-serif">System UI</option>
+                            <option value="'Times New Roman', serif">Times New Roman</option>
+                            <option value="Arial, sans-serif">Arial</option>
+                            <option value="Georgia, serif">Georgia</option>
+                        </select>
+                    </div>
+
+                    <div class="control-group">
+                        <label class="control-label" for="fontSize">폰트 크기</label>
+                        <div class="range-group">
+                            <input type="range" id="fontSize" min="12" max="120" value="48">
+                            <span class="range-value" id="fontSizeValue">48px</span>
+                        </div>
+                    </div>
+
+                    <div class="control-group">
+                        <label class="control-label" for="fontWeight">폰트 굵기</label>
+                        <div class="range-group">
+                            <input type="range" id="fontWeight" min="100" max="900" step="100" value="400">
+                            <span class="range-value" id="fontWeightValue">400</span>
+                        </div>
+                    </div>
+
+                    <div class="control-group">
+                        <label class="control-label">텍스트 스타일</label>
+                        <div class="checkbox-group">
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="italic">
+                                <label for="italic">기울임</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="underline">
+                                <label for="underline">밑줄</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="strikethrough">
+                                <label for="strikethrough">취소선</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="uppercase">
+                                <label for="uppercase">대문자</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="control-group">
+                        <label class="control-label">프리셋</label>
+                        <div class="preset-controls">
+                            <div class="preset-actions">
+                                <input type="text" id="presetName" placeholder="프리셋 이름" style="flex: 1;">
+                                <button class="btn btn-small" id="savePreset">저장</button>
+                            </div>
+                            <div class="preset-buttons" id="presetButtons"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tab-content" id="advanced">
+                    <div class="control-group">
+                        <label class="control-label">색상 팔레트</label>
+                        <div class="color-palette" id="colorPalette"></div>
+                    </div>
+
+                    <div class="control-group">
+                        <label class="control-label" for="harmonyType">색상 조화</label>
+                        <select id="harmonyType">
+                            <option value="complementary">보색</option>
+                            <option value="triadic">삼각</option>
+                            <option value="analogous">유사색</option>
+                            <option value="split">분할보색</option>
+                        </select>
+                        <div class="color-harmony" id="colorHarmony"></div>
+                    </div>
+
+                    <div class="control-group">
+                        <label class="control-label">그라데이션 미리보기</label>
+                        <div class="gradient-preview" id="gradientPreview"></div>
+                    </div>
+
+                    <div class="control-group">
+                        <label class="control-label">접근성 개선 제안</label>
+                        <div id="accessibilitySuggestions" style="font-size: 0.8rem; color: var(--gray-600); line-height: 1.4;">
+                            현재 설정이 접근성 기준을 잘 만족합니다!
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tab-content" id="settings">
+                    <div class="control-group">
+                        <label class="control-label">표시 설정</label>
+                        <div class="checkbox-group">
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="showAccessibilityInfo" checked>
+                                <label for="showAccessibilityInfo">접근성 정보 표시</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="showColorHarmony" checked>
+                                <label for="showColorHarmony">색상 조화 표시</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="autoUpdate" checked>
+                                <label for="autoUpdate">실시간 업데이트</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="settings-section">
+                        <button class="btn btn-small" id="exportSettings">설정 내보내기</button>
+                        <button class="btn btn-small" id="importSettings">설정 가져오기</button>
+                        <input type="file" id="importFile" accept=".json" style="display: none;">
+                    </div>
+
+                    <div class="settings-section">
+                        <button class="btn btn-small btn-danger" id="resetSettings">모든 설정 초기화</button>
+                    </div>
+                </div>
+
+                <div class="copy-info">
+                    <h3>CSS 코드</h3>
+                    <code id="cssOutput">color: #1e293b; background: #ffffff;</code>
+                </div>
+            </aside>
+        </main>
+    </div>
+
+    <script>
+        class DesignTester {
+            constructor() {
+                this.elements = this.initializeElements();
+                this.state = this.getDefaultState();
+                this.presets = this.loadPresets();
+                this.settings = this.loadSettings();
+                this.init();
+            }
+
+            initializeElements() {
+                return {
+                    previewArea: document.getElementById('previewArea'),
+                    previewText: document.getElementById('previewText'),
+                    textContent: document.getElementById('textContent'),
+                    bgColor: document.getElementById('bgColor'),
+                    bgColorCode: document.getElementById('bgColorCode'),
+                    textColor: document.getElementById('textColor'),
+                    textColorCode: document.getElementById('textColorCode'),
+                    fontFamily: document.getElementById('fontFamily'),
+                    fontSize: document.getElementById('fontSize'),
+                    fontSizeValue: document.getElementById('fontSizeValue'),
+                    fontWeight: document.getElementById('fontWeight'),
+                    fontWeightValue: document.getElementById('fontWeightValue'),
+                    italic: document.getElementById('italic'),
+                    underline: document.getElementById('underline'),
+                    strikethrough: document.getElementById('strikethrough'),
+                    uppercase: document.getElementById('uppercase'),
+                    cssOutput: document.getElementById('cssOutput'),
+                    contrastRatio: document.getElementById('contrastRatio'),
+                    wcagBadges: document.getElementById('wcagBadges'),
+                    readabilityScore: document.getElementById('readabilityScore'),
+                    luminanceDiff: document.getElementById('luminanceDiff'),
+                    colorblindSimulator: document.getElementById('colorblindSimulator'),
+                    simulatorOverlay: document.getElementById('simulatorOverlay'),
+                    accessibilitySuggestions: document.getElementById('accessibilitySuggestions'),
+                    colorPalette: document.getElementById('colorPalette'),
+                    colorHarmony: document.getElementById('colorHarmony'),
+                    harmonyType: document.getElementById('harmonyType'),
+                    gradientPreview: document.getElementById('gradientPreview'),
+                    presetName: document.getElementById('presetName'),
+                    savePreset: document.getElementById('savePreset'),
+                    presetButtons: document.getElementById('presetButtons'),
+                    showAccessibilityInfo: document.getElementById('showAccessibilityInfo'),
+                    showColorHarmony: document.getElementById('showColorHarmony'),
+                    autoUpdate: document.getElementById('autoUpdate'),
+                    exportSettings: document.getElementById('exportSettings'),
+                    importSettings: document.getElementById('importSettings'),
+                    importFile: document.getElementById('importFile'),
+                    resetSettings: document.getElementById('resetSettings')
+                };
+            }
+
+            getDefaultState() {
+                return {
+                    bgColor: '#ffffff',
+                    textColor: '#1e293b',
+                    textContent: 'The quick brown fox',
+                    fontFamily: "'Inter', 'Noto Sans KR', sans-serif",
+                    fontSize: 48,
+                    fontWeight: 400,
+                    italic: false,
+                    underline: false,
+                    strikethrough: false,
+                    uppercase: false
+                };
+            }
+
+            loadPresets() {
+                const saved = localStorage.getItem('designTesterPresets');
+                return saved ? JSON.parse(saved) : {
+                    'Clean Modern': {
+                        bgColor: '#ffffff',
+                        textColor: '#1e293b',
+                        fontFamily: "'Inter', 'Noto Sans KR', sans-serif",
+                        fontSize: 32,
+                        fontWeight: 500,
+                        textContent: 'Clean Design',
+                        italic: false,
+                        underline: false,
+                        strikethrough: false,
+                        uppercase: false
+                    },
+                    'Elegant Serif': {
+                        bgColor: '#fefbf3',
+                        textColor: '#2d1b14',
+                        fontFamily: "'Source Serif Pro', serif",
+                        fontSize: 36,
+                        fontWeight: 400,
+                        textContent: 'Elegant Typography',
+                        italic: false,
+                        underline: false,
+                        strikethrough: false,
+                        uppercase: false
+                    },
+                    'Tech Mono': {
+                        bgColor: '#0f0f23',
+                        textColor: '#00ff88',
+                        fontFamily: "'JetBrains Mono', monospace",
+                        fontSize: 28,
+                        fontWeight: 500,
+                        textContent: 'console.log("hello")',
+                        italic: false,
+                        underline: false,
+                        strikethrough: false,
+                        uppercase: false
+                    },
+                    'Soft Contrast': {
+                        bgColor: '#f8fafc',
+                        textColor: '#475569',
+                        fontFamily: "'Poppins', sans-serif",
+                        fontSize: 42,
+                        fontWeight: 300,
+                        textContent: 'Soft & Readable',
+                        italic: false,
+                        underline: false,
+                        strikethrough: false,
+                        uppercase: false
+                    },
+                    'Bold Statement': {
+                        bgColor: '#1a1a2e',
+                        textColor: '#ffffff',
+                        fontFamily: "'Inter', 'Noto Sans KR', sans-serif",
+                        fontSize: 56,
+                        fontWeight: 600,
+                        textContent: 'BOLD IMPACT',
+                        italic: false,
+                        underline: false,
+                        strikethrough: false,
+                        uppercase: true
+                    },
+                    'Warm Reading': {
+                        bgColor: '#fffbf0',
+                        textColor: '#8b4513',
+                        fontFamily: "'Source Serif Pro', serif",
+                        fontSize: 18,
+                        fontWeight: 400,
+                        textContent: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit.',
+                        italic: false,
+                        underline: false,
+                        strikethrough: false,
+                        uppercase: false
+                    }
+                };
+            }
+
+            loadSettings() {
+                const saved = localStorage.getItem('designTesterSettings');
+                return saved ? JSON.parse(saved) : {
+                    showAccessibilityInfo: true,
+                    showColorHarmony: true,
+                    autoUpdate: true
+                };
+            }
+
+            init() {
+                this.setupEventListeners();
+                this.setupTabs();
+                this.generateColorPalette();
+                this.renderPresets();
+                this.applySettings();
+                this.updateStyles();
+            }
+
+            setupEventListeners() {
+                const inputEvents = ['input', 'change'];
+                const elements = [
+                    'textContent', 'bgColor', 'textColor', 'fontFamily',
+                    'fontSize', 'fontWeight', 'italic', 'underline',
+                    'strikethrough', 'uppercase'
+                ];
+
+                elements.forEach(elementId => {
+                    const element = this.elements[elementId];
+                    inputEvents.forEach(event => {
+                        element.addEventListener(event, () => {
+                            if (this.settings.autoUpdate) {
+                                this.updateState();
+                                this.updateStyles();
+                            }
+                        });
+                    });
+                });
+
+                this.elements.bgColorCode.addEventListener('input', () =>
+                    this.handleColorCodeInput(this.elements.bgColor, this.elements.bgColorCode));
+                this.elements.textColorCode.addEventListener('input', () =>
+                    this.handleColorCodeInput(this.elements.textColor, this.elements.textColorCode));
+
+                this.elements.colorblindSimulator.addEventListener('change', e =>
+                    this.applyColorblindSimulation(e.target.value));
+                this.elements.harmonyType.addEventListener('change', () => this.updateColorHarmony());
+
+                this.elements.savePreset.addEventListener('click', () => this.saveCurrentPreset());
+                this.elements.showAccessibilityInfo.addEventListener('change', () => this.updateSettingsAndSave());
+                this.elements.showColorHarmony.addEventListener('change', () => this.updateSettingsAndSave());
+                this.elements.autoUpdate.addEventListener('change', () => this.updateSettingsAndSave());
+
+                this.elements.exportSettings.addEventListener('click', () => this.exportSettings());
+                this.elements.importSettings.addEventListener('click', () => this.elements.importFile.click());
+                this.elements.importFile.addEventListener('change', e => this.importSettings(e));
+                this.elements.resetSettings.addEventListener('click', () => this.resetSettings());
+            }
+
+            setupTabs() {
+                const tabButtons = document.querySelectorAll('.tab-button');
+                const tabContents = document.querySelectorAll('.tab-content');
+
+                tabButtons.forEach(button => {
+                    button.addEventListener('click', () => {
+                        tabButtons.forEach(btn => btn.classList.remove('active'));
+                        tabContents.forEach(content => content.classList.remove('active'));
+
+                        button.classList.add('active');
+                        const targetTab = button.dataset.tab;
+                        document.getElementById(targetTab).classList.add('active');
+                    });
+                });
+            }
+
+            updateState() {
+                this.state = {
+                    bgColor: this.elements.bgColor.value,
+                    textColor: this.elements.textColor.value,
+                    textContent: this.elements.textContent.value,
+                    fontFamily: this.elements.fontFamily.value,
+                    fontSize: parseInt(this.elements.fontSize.value),
+                    fontWeight: parseInt(this.elements.fontWeight.value),
+                    italic: this.elements.italic.checked,
+                    underline: this.elements.underline.checked,
+                    strikethrough: this.elements.strikethrough.checked,
+                    uppercase: this.elements.uppercase.checked
+                };
+            }
+
+            updateStyles() {
+                const styles = {
+                    color: this.state.textColor,
+                    backgroundColor: this.state.bgColor,
+                    fontFamily: this.state.fontFamily,
+                    fontSize: `${this.state.fontSize}px`,
+                    fontWeight: this.state.fontWeight,
+                    fontStyle: this.state.italic ? 'italic' : 'normal',
+                    textDecoration: this.getTextDecoration(),
+                    textTransform: this.state.uppercase ? 'uppercase' : 'none'
+                };
+
+                Object.assign(this.elements.previewText.style, styles);
+                this.elements.previewArea.style.backgroundColor = this.state.bgColor;
+                this.elements.previewText.textContent = this.state.textContent || 'Hello World!';
+
+                this.updateDisplayValues();
+                this.updateCSSOutput(styles);
+
+                if (this.settings.showAccessibilityInfo) {
+                    this.updateAccessibilityInfo();
+                }
+
+                if (this.settings.showColorHarmony) {
+                    this.updateColorHarmony();
+                }
+
+                this.updateGradientPreview();
+            }
+
+            updateDisplayValues() {
+                this.elements.fontSizeValue.textContent = `${this.state.fontSize}px`;
+                this.elements.fontWeightValue.textContent = this.state.fontWeight;
+                this.elements.bgColorCode.value = this.state.bgColor.toUpperCase();
+                this.elements.textColorCode.value = this.state.textColor.toUpperCase();
+            }
+
+            getTextDecoration() {
+                const decorations = [];
+                if (this.state.underline) decorations.push('underline');
+                if (this.state.strikethrough) decorations.push('line-through');
+                return decorations.length > 0 ? decorations.join(' ') : 'none';
+            }
+
+            updateCSSOutput(styles) {
+                const cssRules = Object.entries(styles)
+                    .map(([prop, value]) => `${this.camelToKebab(prop)}: ${value};`)
+                    .join(' ');
+                this.elements.cssOutput.textContent = cssRules;
+            }
+
+            camelToKebab(str) {
+                return str.replace(/([A-Z])/g, '-$1').toLowerCase();
+            }
+
+            getLuminance(color) {
+                const rgb = this.hexToRgb(color);
+                if (!rgb) return 0;
+
+                const [r, g, b] = [rgb.r, rgb.g, rgb.b].map(c => {
+                    c = c / 255;
+                    return c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4);
+                });
+
+                return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+            }
+
+            getContrastRatio(color1, color2) {
+                const lum1 = this.getLuminance(color1);
+                const lum2 = this.getLuminance(color2);
+                const lighter = Math.max(lum1, lum2);
+                const darker = Math.min(lum1, lum2);
+
+                return (lighter + 0.05) / (darker + 0.05);
+            }
+
+            hexToRgb(hex) {
+                const result = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hex);
+                return result ? {
+                    r: parseInt(result[1], 16),
+                    g: parseInt(result[2], 16),
+                    b: parseInt(result[3], 16)
+                } : null;
+            }
+
+            rgbToHex(r, g, b) {
+                return "#" + ((1 << 24) + (r << 16) + (g << 8) + b).toString(16).slice(1);
+            }
+
+            hslToHex(h, s, l) {
+                l /= 100;
+                const a = s * Math.min(l, 1 - l) / 100;
+                const f = n => {
+                    const k = (n + h / 30) % 12;
+                    const color = l - a * Math.max(Math.min(k - 3, 9 - k, 1), -1);
+                    return Math.round(255 * color).toString(16).padStart(2, '0');
+                };
+                return `#${f(0)}${f(8)}${f(4)}`;
+            }
+
+            generateColorHarmony(baseColor, type) {
+                const rgb = this.hexToRgb(baseColor);
+                if (!rgb) return [];
+
+                const r = rgb.r / 255;
+                const g = rgb.g / 255;
+                const b = rgb.b / 255;
+                const max = Math.max(r, g, b);
+                const min = Math.min(r, g, b);
+                let h, s, l = (max + min) / 2;
+
+                if (max === min) {
+                    h = s = 0;
+                } else {
+                    const d = max - min;
+                    s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+                    switch (max) {
+                        case r: h = (g - b) / d + (g < b ? 6 : 0); break;
+                        case g: h = (b - r) / d + 2; break;
+                        case b: h = (r - g) / d + 4; break;
+                    }
+                    h /= 6;
+                }
+
+                h *= 360;
+                s *= 100;
+                l *= 100;
+
+                const harmonies = {
+                    complementary: [(h + 180) % 360],
+                    triadic: [(h + 120) % 360, (h + 240) % 360],
+                    analogous: [(h + 30) % 360, (h - 30 + 360) % 360],
+                    split: [(h + 150) % 360, (h + 210) % 360]
+                };
+
+                return harmonies[type]?.map(hue => this.hslToHex(hue, s, l)) || [];
+            }
+
+            updateAccessibilityInfo() {
+                const contrast = this.getContrastRatio(this.state.textColor, this.state.bgColor);
+                const isLargeText = this.state.fontSize >= 18 || (this.state.fontSize >= 14 && this.state.fontWeight >= 700);
+
+                this.elements.contrastRatio.textContent = `${contrast.toFixed(1)}:1`;
+                this.elements.contrastRatio.className = `contrast-ratio ${
+                    contrast >= 7 ? 'contrast-pass' :
+                    contrast >= 4.5 ? 'contrast-warning' : 'contrast-fail'
+                }`;
+
+                const aaPass = isLargeText ? contrast >= 3 : contrast >= 4.5;
+                const aaaPass = isLargeText ? contrast >= 4.5 : contrast >= 7;
+
+                this.elements.wcagBadges.innerHTML = `
+                    <span class="badge ${aaPass ? 'badge-pass' : 'badge-fail'}">AA</span>
+                    <span class="badge ${aaaPass ? 'badge-pass' : 'badge-fail'}">AAA</span>
+                `;
+
+                let readabilityScore = Math.min(100, (contrast / 7) * 100);
+                if (this.state.fontSize >= 16) readabilityScore += 10;
+                if (this.state.fontWeight >= 500) readabilityScore += 5;
+                readabilityScore = Math.min(100, Math.round(readabilityScore));
+
+                this.elements.readabilityScore.textContent = readabilityScore;
+                this.elements.readabilityScore.className = `contrast-ratio ${
+                    readabilityScore >= 80 ? 'contrast-pass' :
+                    readabilityScore >= 60 ? 'contrast-warning' : 'contrast-fail'
+                }`;
+
+                const bgLum = this.getLuminance(this.state.bgColor) * 255;
+                const textLum = this.getLuminance(this.state.textColor) * 255;
+                const lumDiff = Math.abs(bgLum - textLum);
+
+                this.elements.luminanceDiff.textContent = Math.round(lumDiff);
+                this.elements.luminanceDiff.className = `contrast-ratio ${
+                    lumDiff >= 125 ? 'contrast-pass' : 'contrast-warning'
+                }`;
+
+                this.updateAccessibilitySuggestions(contrast, isLargeText, readabilityScore);
+            }
+
+            updateAccessibilitySuggestions(contrast, isLargeText, readabilityScore) {
+                const suggestions = [];
+
+                if (contrast < 4.5) {
+                    suggestions.push('• 색상 대비를 높여주세요 (최소 4.5:1)');
+                    suggestions.push(`• 배경을 더 ${this.getLuminance(this.state.bgColor) > 0.5 ? '어둡게' : '밝게'} 하거나`);
+                    suggestions.push(`• 글자를 더 ${this.getLuminance(this.state.textColor) > 0.5 ? '어둡게' : '밝게'} 해보세요`);
+                }
+
+                if (this.state.fontSize < 16) {
+                    suggestions.push('• 폰트 크기를 16px 이상으로 권장합니다');
+                }
+
+                if (readabilityScore < 70) {
+                    suggestions.push('• 폰트 굵기를 500 이상으로 고려해보세요');
+                }
+
+                if (suggestions.length === 0) {
+                    suggestions.push('✓ 현재 설정이 접근성 기준을 잘 만족합니다!');
+                }
+
+                this.elements.accessibilitySuggestions.innerHTML = suggestions.join('<br>');
+            }
+
+            generateColorPalette() {
+                const baseColors = [
+                    '#1e293b', '#dc2626', '#ea580c', '#ca8a04', '#16a34a',
+                    '#059669', '#0891b2', '#2563eb', '#7c3aed', '#c026d3',
+                    '#e11d48', '#be185d', '#374151', '#6b7280', '#9ca3af',
+                    '#f97316', '#84cc16', '#06b6d4', '#8b5cf6', '#ec4899'
+                ];
+
+                this.elements.colorPalette.innerHTML = '';
+                baseColors.forEach(color => {
+                    const colorDiv = document.createElement('div');
+                    colorDiv.className = 'palette-color';
+                    colorDiv.style.backgroundColor = color;
+                    colorDiv.title = color;
+                    colorDiv.addEventListener('click', () => {
+                        this.elements.textColor.value = color;
+                        this.elements.textColorCode.value = color.toUpperCase();
+                        this.updateState();
+                        this.updateStyles();
+                    });
+                    this.elements.colorPalette.appendChild(colorDiv);
+                });
+            }
+
+            updateColorHarmony() {
+                const harmonies = this.generateColorHarmony(this.state.textColor, this.elements.harmonyType.value);
+                this.elements.colorHarmony.innerHTML = '';
+
+                harmonies.forEach(color => {
+                    const colorDiv = document.createElement('div');
+                    colorDiv.className = 'harmony-color';
+                    colorDiv.style.backgroundColor = color;
+                    colorDiv.title = color;
+                    colorDiv.addEventListener('click', () => {
+                        this.elements.textColor.value = color;
+                        this.elements.textColorCode.value = color.toUpperCase();
+                        this.updateState();
+                        this.updateStyles();
+                    });
+                    this.elements.colorHarmony.appendChild(colorDiv);
+                });
+            }
+
+            updateGradientPreview() {
+                const gradient = `linear-gradient(135deg, ${this.state.bgColor}, ${this.state.textColor})`;
+                this.elements.gradientPreview.style.background = gradient;
+            }
+
+            applyColorblindSimulation(type) {
+                this.elements.simulatorOverlay.className = 'simulator-overlay';
+                if (type !== 'none') {
+                    this.elements.simulatorOverlay.classList.add(`simulator-${type}`);
+                }
+            }
+
+            handleColorCodeInput(colorPicker, colorCode) {
+                const value = colorCode.value;
+                if (/^#[0-9A-Fa-f]{6}$/.test(value)) {
+                    colorPicker.value = value.toLowerCase();
+                    this.updateState();
+                    this.updateStyles();
+                }
+            }
+
+            applyState(state) {
+                Object.keys(state).forEach(key => {
+                    const element = this.elements[key];
+                    if (!element) return;
+
+                    if (element.type === 'checkbox') {
+                        element.checked = state[key];
+                    } else {
+                        element.value = state[key];
+                    }
+                });
+
+                this.updateState();
+                this.updateStyles();
+            }
+
+            saveCurrentPreset() {
+                const name = this.elements.presetName.value.trim();
+                if (!name) return;
+
+                this.updateState();
+                this.presets[name] = { ...this.state };
+                localStorage.setItem('designTesterPresets', JSON.stringify(this.presets));
+
+                this.elements.presetName.value = '';
+                this.renderPresets();
+            }
+
+            renderPresets() {
+                this.elements.presetButtons.innerHTML = '';
+
+                Object.keys(this.presets).forEach(name => {
+                    const container = document.createElement('div');
+                    container.style.display = 'flex';
+                    container.style.gap = '4px';
+
+                    const applyBtn = document.createElement('button');
+                    applyBtn.className = 'btn';
+                    applyBtn.textContent = name;
+                    applyBtn.style.flex = '1';
+                    applyBtn.addEventListener('click', () => this.applyState(this.presets[name]));
+
+                    const deleteBtn = document.createElement('button');
+                    deleteBtn.className = 'btn btn-small btn-danger';
+                    deleteBtn.textContent = '×';
+                    deleteBtn.style.padding = '6px 8px';
+                    deleteBtn.addEventListener('click', () => {
+                        delete this.presets[name];
+                        localStorage.setItem('designTesterPresets', JSON.stringify(this.presets));
+                        this.renderPresets();
+                    });
+
+                    container.appendChild(applyBtn);
+                    if (!['Clean Modern', 'Elegant Serif', 'Tech Mono', 'Soft Contrast', 'Bold Statement', 'Warm Reading'].includes(name)) {
+                        container.appendChild(deleteBtn);
+                    }
+
+                    this.elements.presetButtons.appendChild(container);
+                });
+            }
+
+            updateSettingsAndSave() {
+                this.settings.showAccessibilityInfo = this.elements.showAccessibilityInfo.checked;
+                this.settings.showColorHarmony = this.elements.showColorHarmony.checked;
+                this.settings.autoUpdate = this.elements.autoUpdate.checked;
+
+                localStorage.setItem('designTesterSettings', JSON.stringify(this.settings));
+                this.applySettings();
+            }
+
+            applySettings() {
+                this.elements.showAccessibilityInfo.checked = this.settings.showAccessibilityInfo;
+                this.elements.showColorHarmony.checked = this.settings.showColorHarmony;
+                this.elements.autoUpdate.checked = this.settings.autoUpdate;
+
+                const accessibilityInfo = document.querySelector('.accessibility-info');
+                accessibilityInfo.style.display = this.settings.showAccessibilityInfo ? 'block' : 'none';
+
+                const colorHarmonyGroup = this.elements.colorHarmony.closest('.control-group');
+                if (colorHarmonyGroup) {
+                    colorHarmonyGroup.style.display = this.settings.showColorHarmony ? 'block' : 'none';
+                }
+            }
+
+            exportSettings() {
+                const data = {
+                    presets: this.presets,
+                    settings: this.settings,
+                    currentState: this.state
+                };
+
+                const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = 'design-tester-settings.json';
+                a.click();
+                URL.revokeObjectURL(url);
+            }
+
+            importSettings(event) {
+                const file = event.target.files[0];
+                if (!file) return;
+
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    try {
+                        const data = JSON.parse(e.target.result);
+
+                        if (data.presets) {
+                            this.presets = { ...this.presets, ...data.presets };
+                            localStorage.setItem('designTesterPresets', JSON.stringify(this.presets));
+                            this.renderPresets();
+                        }
+
+                        if (data.settings) {
+                            this.settings = { ...this.settings, ...data.settings };
+                            localStorage.setItem('designTesterSettings', JSON.stringify(this.settings));
+                            this.applySettings();
+                        }
+
+                        if (data.currentState) {
+                            this.applyState(data.currentState);
+                        }
+                    } catch (error) {
+                        alert('설정 파일을 읽을 수 없습니다.');
+                    }
+                };
+                reader.readAsText(file);
+                event.target.value = '';
+            }
+
+            resetSettings() {
+                if (confirm('모든 설정과 프리셋을 초기화하시겠습니까?')) {
+                    localStorage.removeItem('designTesterPresets');
+                    localStorage.removeItem('designTesterSettings');
+
+                    this.presets = this.loadPresets();
+                    this.settings = this.loadSettings();
+
+                    this.renderPresets();
+                    this.applySettings();
+                    this.applyState(this.getDefaultState());
+                }
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            new DesignTester();
+        });
+    </script>
+</body>
+</html>
